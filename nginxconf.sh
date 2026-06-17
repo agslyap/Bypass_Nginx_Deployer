@@ -24,19 +24,19 @@ ip=$(ip a | grep -w inet | awk 'NR==2 {print}' | grep -Po "[0-9]+[.][0-9]+[.][0-
 
 if [ $cavab -eq 1  ]  
 then 
-	clear
-	echo -e "\t\t\t\t\t${Yellow}Siz Nginx-i Web server kimi isletemeyi secdiniz! :) \n\n\n"
+        clear
+        echo -e "\t\t\t\t\t${Yellow}Siz Nginx-i Web server kimi isletemeyi secdiniz! :) \n\n\n"
 
-	if   echo $pass | sudo -S systemctl is-active --quiet nginx; then
-		echo -e "${Green}Nginx servisi AKTIVDIR! )" 
+        if   echo $pass | sudo -S systemctl is-active --quiet nginx; then
+                echo -e "${Green}Nginx servisi AKTIVDIR! )" 
 else
-	echo -e "${RED}NGINX Servisi aktiv deyil!\n ${Yellow} ... AMMA aktivlesdirilir!!! )"
-	echo $pass | sudo -S systemctl start nginx
-	
+        echo -e "${RED}NGINX Servisi aktiv deyil!\n ${Yellow} ... AMMA aktivlesdirilir!!! )"
+        echo $pass | sudo -S systemctl start nginx
+
 
 fi
 
-						#Firewallda portun veziyyeti yoxlanilir!
+                                                #Firewallda portun veziyyeti yoxlanilir!
 
 echo -e "${Yellow}Firewallda yazacagimiz portun icazesi yoxlanilir...\n"
 
@@ -46,17 +46,17 @@ echo $pass | sudo -S ufw  status | grep 80| awk '{print $2}' |awk ' NR==1 {if ( 
 
 sleep 1
 
-						#port baglidirsa ufw ile acilir
+                                                #port baglidirsa ufw ile acilir
 
 ufwv=$(echo $pass | sudo -S ufw  status | grep 80| awk '{print $2}' |awk ' NR==1 {if ( $1 == "DENY") print "\033[0;31m" $1 "\033[0m" ; else print "\033[0;32m" $1}')
 
 if [ "$(sudo ufw status | grep 80 | awk ' NR == 1 {print $2}')" = "DENY" ]
 then
-	echo -e "Port baglidir, ${Green}sebrli olun hell olunur${White})\n"
-	echo $pass | sudo -S ufw allow 80
+        echo -e "Port baglidir, ${Green}sebrli olun hell olunur${White})\n"
+        echo $pass | sudo -S ufw allow 80
 else 
-	echo $pass | sudo -S ufw allow 80
-	echo -e "${Green}ELA!! Port aciq veziyyetdedir${White} \n\n"
+        echo $pass | sudo -S ufw allow 80
+        echo -e "${Green}ELA!! Port aciq veziyyetdedir${White} \n\n"
 fi
 
 sleep 2
@@ -65,7 +65,7 @@ echo $pass | sudo -S ufw status| grep 80
 
 echo -e "Yuxari cedvelde 80 portunun veziyyetini gore bilerik )\n\n"
 sleep 5
-				#Nginx konfiqurasiya edilir
+                                #Nginx konfiqurasiya edilir
 echo -e "${Green}ARTIQ Nginx confiqurasiya edilir ${White} )"
 
 
@@ -88,14 +88,14 @@ location / {
 }
 }
 EOF"
-					#Nginx -t ile yoxlanilir
+                                        #Nginx -t ile yoxlanilir
 echo $pass | sudo -S nginx -t 
 nginxstate=$(echo $pass | sudo -S nginx -t 2>&1 | grep  -o "successful")
 
 if [ "$nginxstate" = "successful" ]
 then 
-	echo -e "${Green}Her hansi konfiq faylinda sehv yoxdur\n\n\n Nginx restart oldu\n\n\n Bu masinin BRAUZERIN-de (firefox ve s.) ${RED} http://nginx.asweb.local ${White} ${Green}sehifesini acin${White} "
-	echo $pass | sudo -S systemctl restart nginx
+        echo -e "${Green}Her hansi konfiq faylinda sehv yoxdur\n\n\n Nginx restart oldu\n\n\n Bu masinin BRAUZERIN-de (firefox ve s.) ${RED} http://nginx.asweb.local ${White} ${Green}sehifesini acin${White} "
+        echo $pass | sudo -S systemctl restart nginx
 else
  echo -e "${RED}Texniki nasazliq bas verdi , xeta var !"
 echo $pass | sudo -S nginx -t 
@@ -108,13 +108,13 @@ fi
 
 elif [ $cavab -eq 2 ]
 then
-	clear
-	echo $pass | sudo -S apt install sshpass -y
-	echo -e "\n\n\n"
+        clear
+        echo $pass | sudo -S apt install sshpass -y
+        echo -e "\n\n\n"
 echo -e "${RED}ILK ONCE DIQQET!! SENDE DIGER MASINDA SSH VE NGINX SERVISLERI YUKLU OLMALIDIR!!!!${White}\n\n\n"
-	echo -e "Demeli dostum sen NGiNX-i reverse proxy kimi istifade etmek isteyirsen, burada bir mentiq var ki, deyecem ozunde meni basa duseceksen \n\n\n\n\t\t\t\t\t EGER REVERSE PROXY TEST EDIRSENSE 2 VIRTUAL MASININ OLMALIDIR!!! \n\n\t\t\t\t\t ${Green}NARAHAT OLMA SENI COX YORMUYACAM${White}\n\n${RED}SADECE 3 VIRTUAL MASINDAN 2 VIRTUAL MASININ  YANLI VEZIYYETDE OLSUN${White}"
-	read -p "Amma senden diger masininin username-ni isteyirem (diger masininda 'id' yazaraq baxa bilersen)  :   " username
-	read -p $'Yeni meni duzgun basa dus bu elediyimiz seyler HACKING deyil sade Servis avtomatik sekilde isletmekdi onda gorede senden xahisim \n\n\n2-CI MASININ DA PASSWORDUNU YAZ:' pass2
+        echo -e "Demeli dostum sen NGiNX-i reverse proxy kimi istifade etmek isteyirsen, burada bir mentiq var ki, deyecem ozunde meni basa duseceksen \n\n\n\n\t\t\t\t\t EGER REVERSE PROXY TEST EDIRSENSE 2 VIRTUAL MASININ OLMALIDIR!!! \n\n\t\t\t\t\t ${Green}NARAHAT OLMA SENI COX YORMUYACAM${White}\n\n${RED}SADECE 3 VIRTUAL MASINDAN 2 VIRTUAL MASININ  YANLI VEZIYYETDE OLSUN${White}"
+        read -p "Amma senden diger masininin username-ni isteyirem (diger masininda 'id' yazaraq baxa bilersen)  :   " username
+        read -p $'Yeni meni duzgun basa dus bu elediyimiz seyler HACKING deyil sade Servis avtomatik sekilde isletmekdi onda gorede senden xahisim \n\n\n2-CI MASININ DA PASSWORDUNU YAZ:' pass2
 
    #NGINX reverse proxy kimi qurasdirilir , tebii ki , bize proxy kimi cixis etmeye masin lazim olacaq ve biz hemin masinin ip sini local sebekede tapib hemin ip li masini ozumuze reverse proxy kimi qurasdirmaliyiq
 
@@ -232,9 +232,10 @@ read -p $'ikinci VIRTUAL MASINDAKI USERNAME-i daxil et: \t' username2
 read -p $'ikinci USERNAME-in PASSWORD-nu daxil et: \t' password2
 
 #masinlarin iplerini tapib cixaririq
+ subnet=$(ip a | grep -w inet | awk 'NR==2 {print}' | grep -Po "[0-9]+[.][0-9]+[.][0-9]+[.][0-9]+[/][0-9]+" | awk 'NR==1 {print}')
 
-ferqlimasin1=$(nmap -p 80 --open 192.168.107.142/24 -oG - | awk '/Up$/ {print $2}' | awk 'NR==1{print}' )
-ferqlimasin2=$(nmap -p 80 --open 192.168.107.142/24 -oG - | awk '/Up$/ {print $2}' | awk 'NR==2{print}' )
+ferqlimasin1=$(nmap -p 80 --open $subnet -oG - | awk '/Up$/ {print $2}' | awk 'NR==1{print}' )
+ferqlimasin2=$(nmap -p 80 --open $subnet -oG - | awk '/Up$/ {print $2}' | awk 'NR==2{print}' )
 
 
 echo "$pass" | sudo -S bash -c "cat << EOF > /etc/nginx/conf.d/lb.conf
@@ -265,10 +266,7 @@ echo $pass | sudo -S mkdir /var/log/nginx/lb;
 echo $pass | sudo -S bash -c "echo $ip nginx.lb.local | tee -a /etc/hosts >/dev/null"
 
 
-# masinlardan gelen sorgulari ferqlendirmek ucun fayla elaveler edilir.
 
-ssh-keygen -f '/home/kali/.ssh/known_hosts' -R "$ferqlimasin1" >/dev/null 2>&1
-ssh-keygen -f '/home/kali/.ssh/known_hosts' -R "$ferqlimasin2" >/dev/null 2>&1
 
 
 
@@ -291,7 +289,7 @@ sshpass -p "$password2" ssh -o StrictHostKeyChecking=no $username2@$ferqlimasin2
 
 
 
-						#Nginx -t ile yoxlanilir
+                                                #Nginx -t ile yoxlanilir
 echo $pass | sudo -S nginx -t
 nginxstate=$(echo $pass | sudo -S nginx -t 2>&1 | grep  -o "successful")
 
@@ -307,8 +305,3 @@ fi
 
 
 fi
-
-
-
-
-
